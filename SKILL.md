@@ -66,6 +66,8 @@ git diff --check "$base_ref" "$target_ref"
 - 可观测性与告警
 - 容量、超时、重试和资源上限
 
+可观测性门禁必须同时覆盖日志落盘本身：`root` 是否在生产 profile 同时引用文件 appender 和 `STDOUT`，启动脚本是否又把 stdout 重定向到同目录普通文件，导致同一行日志重复全量落盘、且重定向副本无滚动无上限。该场景按阻断级处理，不能因为「已配置 maxHistory / totalSizeCap」就判定通过。详见 [change-risk-checklist.md](change-risk-checklist.md) 第九章 9.7–9.10。
+
 数据库变更必须额外判断 expand/migrate/contract 兼容性、DDL 锁表/索引成本、回填幂等性和回滚或前滚路径。依赖和部署变更必须判断制品、JDK、镜像、启动参数和健康检查是否与生产一致。
 
 ### 5. 追踪运行时路径
@@ -138,6 +140,7 @@ git diff --check "$base_ref" "$target_ref"
 - 把配置中的环境关键字直接当成真实误连，或把 `localhost` 映射直接当成安全。
 - 把“未变化”写成“安全”，掩盖存量风险。
 - 把固定阈值、依赖已引入或监控注解存在当成容量、漏洞修复或线上告警已验证。
+- 只读 `logback-spring.xml` 就判定日志配置通过，不核对启动脚本 `> console.log 2>&1` 造成的重复全量落盘，或把「配了 totalSizeCap」当成容量已验证。
 - 对 `synchronized`、`${}`、`@OAuth`、`ObjectInputStream` 只做字符串搜索，不追踪语义和运行路径。
 - 报告中输出真实凭据或完整加密密文。
 - 有关键门禁待确认却输出 `GO`，或把所有待确认项不加证据地升级成阻断。
