@@ -30,6 +30,7 @@ deployment_context=<实例数/HPA、CPU/内存/JVM、DB/Redis/HTTP 限额、网�
 - 监控指标、成功率语义、平台告警和发布后验证
 - 实例数 × 连接池/线程池上限、超时、重试和服务端容量
 - 日志落盘副本数与磁盘容量：`root` 是否同时挂文件 appender 和 STDOUT，启动脚本是否又把 stdout 重定向到同目录文件
+- 产物内占位符残留：构建期替换（Maven `<filtering>`、`@...@`）被移除或改变时，审计 `src/main/resources` 下所有非 `application-*` 文件，确认每个占位符都有明确解析方（Spring / Logback / MyBatis / 原生 `Properties` / 第三方 SDK 约定读取）
 
 日志配置属阻断级专查项：同一行日志被文件 appender 和启动脚本 `> console.log 2>&1` 重复全量落盘，且重定向副本没有滚动和上限时，直接判为阻断，不能因为配置了 `maxHistory` / `totalSizeCap` 就放行。
 
