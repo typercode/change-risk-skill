@@ -53,6 +53,11 @@ deployment_context=<实例数/HPA、CPU/内存/JVM、DB/Redis/HTTP 限额、网�
 ## 输出摘要示例
 
 ```text
+开始时间：2026-12-28 17:02:04 +0800
+结束时间：2026-12-28 17:05:18 +0800
+使用的 Agent：Antigravity
+AI 模型：Gemini Helium (Low)
+
 结论：CONDITIONAL GO
 依据：未发现已确认阻断项，但数据库回填窗口和生产告警尚无平台证据。
 

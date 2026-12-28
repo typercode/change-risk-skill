@@ -446,6 +446,15 @@ unzip -p <app>.jar BOOT-INF/classes/<资源文件> | grep -nE '\$\{[A-Za-z0-9_.:
 
 ## 评估总结
 
+### 执行信息
+
+```text
+开始时间：<YYYY-MM-DD HH:mm:ss ±HHMM>
+结束时间：<YYYY-MM-DD HH:mm:ss ±HHMM>
+使用的 Agent：<当前运行 Agent 名称，未知则填“未知”>
+AI 模型：<当前使用的 AI 模型名称，未知则填“未知”>
+```
+
 ### 发布门禁结论
 
 ```text
